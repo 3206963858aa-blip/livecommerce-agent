@@ -1,0 +1,26 @@
+# Live Commerce Agent - Dependencies
+# Core
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.3
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+
+# LLM & Agents
+openai==1.59.3
+langgraph==0.2.60
+langchain==0.3.14
+langchain-openai==0.3.0
+
+# Frontend
+streamlit==1.41.1
+plotly==5.24.1
+
+# Utilities
+httpx==0.28.1
+python-multipart==0.0.18
+websockets==14.1
+jinja2==3.1.4
+
+# Speech (optional, for advanced voice feature)
+# pyttsx3==2.98
