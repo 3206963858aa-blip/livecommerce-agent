@@ -18,6 +18,11 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# ── Auth ──
+
+from auth import check_auth, render_user_sidebar
+check_auth()
+
 # ── Constants ──
 
 API_BASE = "http://127.0.0.1:8001"
@@ -28,6 +33,9 @@ STYLE_OPTIONS = ["亲切自然", "专业高效", "活泼热情", "耐心细致"]
 # ── Sidebar ──
 
 st.sidebar.title("🎬 直播带货运营Agent")
+
+# ── User info ──
+render_user_sidebar()
 st.sidebar.markdown("---")
 
 # API connection check

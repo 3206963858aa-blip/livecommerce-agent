@@ -39,9 +39,17 @@ hr {border:0;height:1px;background:linear-gradient(90deg,transparent,#0f52ba,tra
 """
 st.markdown(pm_css, unsafe_allow_html=True)
 
+# ── Auth Gate ──
+from auth import check_auth, render_user_sidebar
+check_auth()
+
 # 侧边导航
 with st.sidebar:
     st.header("📊 产品经理工作台")
+
+    # ── User info ──
+    render_user_sidebar()
+    st.divider()
 
     # API Key 配置
     with st.expander("🔑 DeepSeek API Key 配置", expanded=False):

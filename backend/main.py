@@ -684,6 +684,35 @@ def _fallback_chat_handler(session_id: int, message: str, user_name: str) -> dic
     }
 
 
+# ── Auth Routes ──
+
+@app.post("/api/auth/register")
+def api_register(
+    username: str = Query(..., description="用户名"),
+    password: str = Query(..., description="密码"),
+    role: str = Query("viewer", description="角色"),
+):
+    """用户注册"""
+    from auth import register_user
+    result = register_user(username, password, role)
+    if not result["success"]:
+        raise HTTPException(status_code=400, detail=result["error"])
+    return result
+
+
+@app.post("/api/auth/login")
+def api_login(
+    username: str = Query(..., description="用户名"),
+    password: str = Query(..., description="密码"),
+):
+    """用户登录"""
+    from auth import login_user
+    result = login_user(username, password)
+    if not result["success"]:
+        raise HTTPException(status_code=401, detail=result["error"])
+    return result
+
+
 # ── Health Check ──
 
 @app.get("/api/health")

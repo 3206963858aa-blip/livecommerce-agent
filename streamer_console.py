@@ -42,6 +42,10 @@ hr {border-top:1px solid #eee;margin:16px 0;}
 """
 st.markdown(streamer_css, unsafe_allow_html=True)
 
+# ── Auth Gate ──
+from auth import check_auth, render_user_sidebar
+check_auth()
+
 # 会话状态初始化
 if "running_session_id" not in st.session_state:
     st.session_state.running_session_id = None
@@ -67,6 +71,11 @@ if "reply_log" not in st.session_state:
 # 侧边栏
 with st.sidebar:
     st.header("🎙️ 主播直播控制台")
+
+    # ── User info ──
+    render_user_sidebar()
+    st.divider()
+
     st.caption("产品经理后台：http://localhost:8501")
 
     # API Key 配置
